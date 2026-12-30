@@ -2,7 +2,7 @@
 
 [[https://zenodo.org/badge/DOI/10.5281/zenodo.25776828.svg]](https://doi.org/10.5281/zenodo.25776828)
 
-Read the full report: [Computational and Algebraic Progress on Samanta's Conjecture 1.1](report.html)
+Read the full report: [Computational and Algebraic Progress on Samanta’s Conjecture 1.1](Computational and Algebraic Progress on Samanta’s Conjecture 1.1.html)
 
 This bundle reproduces all verified computational bounds, polynomial factorizations, and structural lemmas reported in *Computational and Algebraic Progress on Samanta's Conjecture 1.1*.
 
