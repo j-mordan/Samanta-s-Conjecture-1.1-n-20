@@ -1,5 +1,7 @@
 # Reproduction Code: Samanta's Conjecture 1.1 & Bivariate Subset-Edge Polynomial Verification
 
+[[https://zenodo.org/badge/DOI/10.5281/zenodo.25776828.svg]](https://doi.org/10.5281/zenodo.25776828)
+
 This bundle reproduces all verified computational bounds, polynomial factorizations, and structural lemmas reported in *Computational and Algebraic Progress on Samanta's Conjecture 1.1*.
 
 ## Environment
@@ -35,3 +37,9 @@ python3 check_core_irred_11_12.py   # n=11 (7,068 conn., ~22s) and n=12 (21,965 
 python3 check_core_irred_13.py      # n=13 (68,954 conn., ~342s)
 ```
 Expected: `0` reducible cores and `0` nonnegative factorizations at every order.
+
+## How to Cite
+
+If you use this code or verification data, please cite:
+
+Jake Mordan (2026). *Computational and Algebraic Progress on Samanta’s Conjecture 1.1* (Version v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25776828
