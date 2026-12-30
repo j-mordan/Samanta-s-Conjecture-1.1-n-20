@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computational and Algebraic Progress on Samanta’s Conjecture 1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Technical Math Report · answer-first hero · section order: Hero -> Literature -> Reductions -> Proofs -> Barriers -> Verification -> Reproducibility -> Open Problems -> References · IBM Plex Sans + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #1D4ED8/#1E3A8A · 0px radius · emphasis numeral (738.3M) · signature SVG log-scale verification chart */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #0F766E;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+}
+body {
+  padding: 64px var(--pad-x) 88px;
+}
+.measure { max-width: 68ch; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+.span-12 { grid-column: 1 / -1; }
+.span-8 { grid-column: span 8; }
+.span-4 { grid-column: span 4; }
+.span-6 { grid-column: span 6; }
+
+h1 {
+  font-size: clamp(34px, 4.2vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+h2 {
+  font-size: clamp(23px, 2.5vw, 30px);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 26px 0 8px;
+  color: var(--ink);
+}
+p { margin: 0 0 14px; color: var(--ink2); }
+strong { color: var(--ink); font-weight: 600; }
+.ov { border-top: 1px solid currentColor; padding-top: 1px; display: inline-block; line-height: 0.95; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+code, pre, .mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+code {
+  font-size: 0.88em;
+  color: var(--ink);
+}
+pre {
+  margin: 14px 0 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  color: var(--ink);
+}
+.deck {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 64ch;
+  margin: 0;
+}
+.hero-rule {
+  border-top: 2px solid var(--ink);
+  margin: 28px 0 24px;
+}
+.hero-stat-num {
+  font-size: clamp(44px, 5vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+.hero-stat-label {
+  font-size: 14px;
+  color: var(--mute);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+.hero-subgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-desc {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.sec-s {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+.eq {
+  display: block;
+  margin: 16px 0;
+  padding: 10px 0 10px 18px;
+  border-left: 2px solid var(--accent);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  overflow-x: auto;
+}
+.proof {
+  margin: 10px 0 22px;
+  padding-left: 18px;
+  border-left: 1px solid var(--hair);
+}
+.proof p { margin-bottom: 10px; }
+.qed { float: right; color: var(--mute); }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+th {
+  text-align: left;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mute);
+  padding: 8px 12px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+td.num, th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+td strong { color: var(--ink); }
+tr.total-row td {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+figure {
+  margin: 26px 0;
+}
+.fig-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 12px;
+  text-wrap: pretty;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+.bar-group rect { transition: opacity 0.15s ease; }
+svg:hover .bar-group:not(:hover) rect { opacity: 0.45; }
+ol.refs {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  color: var(--ink2);
+}
+ol.refs li { margin-bottom: 10px; }
+ul.clean {
+  margin: 10px 0 16px;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+ul.clean li { margin-bottom: 8px; }
+
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.pull-quote {
+  margin: 24px 0;
+  padding: 6px 0 6px 22px;
+  border-left: 3px solid var(--ink);
+  font-size: 22px;
+  line-height: 1.38;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 56ch;
+}
+@media screen and (max-width: 780px) {
+  .span-8, .span-4, .span-6 { grid-column: 1 / -1; }
+  .hero-subgrid, .split-2 { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="grid">
+    <div class="span-8">
+      <h1>Computational and Algebraic Progress on Samanta’s Conjecture 1.1</h1>
+      <p class="deck">No two nonisomorphic cographs on at most 20 vertices share the bivariate subset-edge polynomial <em>E<sub>G</sub></em>(<em>t</em>, <em>u</em>) or the Kromatic symmetric function. A shifted join-polynomial reformulation narrows the full conjecture to a single irreducibility lemma for disconnected cographs.</p>
+    </div>
+    <div class="span-4">
+      <div class="hero-stat-num">738.3M</div>
+      <div class="hero-stat-label">unlabeled cographs verified (<em>n</em> = 1..20) with zero collisions — 11,353.3× Samanta’s <em>n</em> ≤ 12 bound.</div>
+    </div>
+  </header>
+
+  <div class="hero-rule"></div>
+
+  <div class="hero-subgrid">
+    <div>
+      <div class="kpi-val">0 / 101,469</div>
+      <div class="kpi-desc">reducible cores <em>Q<sub>H</sub></em>(<em>t</em>, <em>u</em>) among connected cographs, <em>n</em> = 2..13.</div>
+    </div>
+    <div>
+      <div class="kpi-val">0 / 3,482</div>
+      <div class="kpi-desc">reducible shifted join polynomials <em>J̃<sub>A</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …) among disconnected cographs, <em>n</em> = 2..10.</div>
+    </div>
+    <div>
+      <div class="kpi-val">Open for <em>n</em> ≥ 21</div>
+      <div class="kpi-desc">neither a general proof nor a counterexample exists yet for Samanta’s Conjecture 1.1.</div>
+    </div>
+  </div>
+
+  <section class="sec-s">
+    <h2>Literature establishes the KSF framework, while these extensions appear new</h2>
+    <p class="measure">Crew, Pechenik, and Spirkl introduced the Kromatic symmetric function (KSF) <em><span class="ov">X</span><sub>G</sub></em> in 2023 as a <em>K</em>-theoretic analogue of Stanley’s chromatic symmetric function, enumerating proper colorings by nonempty color sets with disjoint sets on adjacent vertices (<a href="https://arxiv.org/abs/2301.02177" target="_blank" rel="noopener noreferrer">arXiv:2301.02177</a>; published in <em>Canadian Mathematical Bulletin</em> 69(4), 2026). Subsequent work by Pierson derived a power-sum expansion with integer coefficients (<a href="https://arxiv.org/html/2502.21285v2" target="_blank" rel="noopener noreferrer">arXiv:2502.21285v2</a>) and asked whether <em><span class="ov">X</span><sub>G</sub></em> distinguishes all graphs. Marberg introduced Kromatic quasisymmetric functions in <em>Electron. J. Combin.</em> (2025). Pierson and Samanta refuted universal KSF reconstruction by exhibiting four pairs of nonisomorphic 8-vertex graphs with equal KSFs (<a href="https://arxiv.org/abs/2508.17682" target="_blank" rel="noopener noreferrer">arXiv:2508.17682</a>; <em>Discrete Applied Mathematics</em> 387, 2026).</p>
+    <p class="measure">In November 2026, Samanta focused on cographs (<em>P</em><sub>4</sub>-free graphs generated from <em>K</em><sub>1</sub> by disjoint union ⊔ and join ⊕) in <a href="https://yau-assets.yau-science-awards.org/upload/202611/05/841308dcaf224f23ac04271f77217bb5.pdf" target="_blank" rel="noopener noreferrer"><em>Kromatic Symmetric Functions and Cographs</em></a> (T. Yau Science Award, Bronze Prize). Samanta proved that <em><span class="ov">X</span><sub>G</sub></em> determines the KSF of every connected component (Section 7), introduced the join-multiplicative stable-set-cover polynomial <em>J<sub>G</sub></em> (Section 2.2), proved reconstruction for <em>F</em>-free cographs with <em>F</em> = (<em>P</em><sub>3</sub> ⊔ <em>K</em><sub>1</sub>) ⊕ 2<em>K</em><sub>1</sub> (Theorem 8.8), and computationally verified all cographs through <em>n</em> = 12 (65,031 graphs). Samanta also noted that the bivariate polynomial <em>P<sub>G</sub></em>(<em>u</em>, <em>v</em>) = ∑<sub><em>S</em>⊆<em>V</em>(<em>G</em>)</sub> <em>u</em><sup>|<em>S</em>|</sup><em>v</em><sup><em>e</em>(<em>G</em>[<em>S</em>])</sup> (denoted <em>E<sub>G</sub></em>(<em>t</em>, <em>u</em>) here) reconstructs connected claw-free cographs.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Component / Result</th>
+            <th>Prior Literature Status</th>
+            <th>Status in This Report</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>KSF definition &amp; deletion–contraction</td>
+            <td>Crew, Pechenik &amp; Spirkl (2023/2026)</td>
+            <td>Used as baseline</td>
+          </tr>
+          <tr>
+            <td>4 smallest KSF counterexamples (<em>n</em> = 8)</td>
+            <td>Pierson &amp; Samanta (2025/2026)</td>
+            <td>Context; all four lie outside cographs</td>
+          </tr>
+          <tr>
+            <td>Component KSF recovery &amp; join-product <em>J<sub>G</sub></em></td>
+            <td>Samanta (Nov 2026, §§2.2, 7)</td>
+            <td>Used directly in the 3-line reduction</td>
+          </tr>
+          <tr>
+            <td><em>F</em>-free cograph reconstruction &amp; <em>n</em> ≤ 12 check</td>
+            <td>Samanta (Nov 2026, Thm. 8.8, Prop. 9.10)</td>
+            <td>Extended computationally to <em>n</em> ≤ 20 via <em>E<sub>G</sub></em></td>
+          </tr>
+          <tr>
+            <td>Shifted join polynomial <em>J̃<sub>G</sub></em> &amp; 3-line reduction</td>
+            <td>Unstated in searched KSF literature</td>
+            <td><strong>New formulation</strong>; verified 0/3,482 (<em>n</em> ≤ 10)</td>
+          </tr>
+          <tr>
+            <td>Factor-Transfer Impossibility Lemma</td>
+            <td>Unstated in searched KSF literature</td>
+            <td><strong>New proof</strong>; verified on <em>K</em><sub>3</sub>, <em>K</em><sub>5</sub></td>
+          </tr>
+          <tr>
+            <td>2<em>d</em>-Regular Odd-Order Divisibility Theorem</td>
+            <td>Unstated in searched literature for <em>E<sub>G</sub></em></td>
+            <td><strong>New proof</strong>; explains all non-cone divisors found</td>
+          </tr>
+          <tr>
+            <td>Non-cograph obstructions (<em>C</em><sub>4</sub>+pendant, (<em>K</em><sub>1</sub>⊕<em>C</em><sub>5</sub>)⊔<em>K</em><sub>1</sub>)</td>
+            <td>Unstated in searched KSF literature</td>
+            <td><strong>New exact counterexamples</strong> (<em>n</em> = 5, <em>n</em> = 7)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Two polynomial reductions isolate the exact remaining gap</h2>
+    <p class="measure">Let <em>G</em> = (<em>V</em>, <em>E</em>) be a finite simple graph on <em>n</em> vertices, and let <em>i<sub>k</sub></em>(<em>G</em>) denote the number of independent <em>k</em>-subsets of <em>G</em>. By Pierson’s equivalence (recalled in Samanta Theorem 2.3), <em><span class="ov">X</span><sub>G</sub></em> determines and is determined by the multiset {<em>I</em><sub><em>G</em>[<em>S</em>]</sub>(<em>x</em>) : <em>S</em> ⊆ <em>V</em>(<em>G</em>)} of independence polynomials of all induced subgraphs.</p>
+
+    <h3>Bivariate subset-edge polynomial <em>E<sub>G</sub></em>(<em>t</em>, <em>u</em>)</h3>
+    <p class="measure">Because every independence polynomial <em>I</em><sub><em>G</em>[<em>S</em>]</sub>(<em>x</em>) = 1 + <em>α</em><sub>1</sub><em>x</em> + <em>α</em><sub>2</sub><em>x</em><sup>2</sup> + ⋯ satisfies <em>α</em><sub>1</sub> = |<em>S</em>| and <em>α</em><sub>2</sub> = <span class="mono">C(|<em>S</em>|, 2)</span> − <em>e</em>(<em>G</em>[<em>S</em>]), the KSF strictly determines</p>
+    <div class="eq">
+      <em>E<sub>G</sub></em>(<em>t</em>, <em>u</em>) = ∑<sub><em>S</em> ⊆ <em>V</em>(<em>G</em>)</sub> <em>t</em><sup>|<em>S</em>|</sup> <em>u</em><sup><em>e</em>(<em>G</em>[<em>S</em>])</sup> ∈ <strong>Z</strong>[<em>t</em>, <em>u</em>].
+    </div>
+    <p class="measure">Two elementary identities make exhaustive verification fast. First, graph complementation sends <em>e</em>(<em>G</em>[<em>S</em>]) to <span class="mono">C(|<em>S</em>|, 2)</span> − <em>e</em>(<em>G</em>[<em>S</em>]), giving a bijection <em>E<sub>G</sub></em> = <em>E<sub>H</sub></em> ⇔ <em>E<sub><span class="ov">G</span></sub></em> = <em>E<sub><span class="ov">H</span></sub></em>; therefore checking only <strong>connected</strong> cographs covers all cographs at each <em>n</em> ≥ 2. Second, <em>E</em><sub><em>A</em> ⊔ <em>B</em></sub>(<em>t</em>, <em>u</em>) = <em>E<sub>A</sub></em>(<em>t</em>, <em>u</em>)<em>E<sub>B</sub></em>(<em>t</em>, <em>u</em>), while for the join <em>A</em> ⊕ <em>B</em>, combining a subset of size <em>s</em><sub>1</sub> in <em>A</em> with size <em>s</em><sub>2</sub> in <em>B</em> adds <em>s</em><sub>1</sub><em>s</em><sub>2</sub> to the exponent of <em>u</em>.</p>
+
+    <h3>Shifted KSF join-polynomial <em>J̃<sub>G</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …)</h3>
+    <p class="measure">In Samanta’s stable-set-cover polynomial <em>J<sub>G</sub></em>(<em>y</em><sub>1</sub>, <em>y</em><sub>2</sub>, …) = ∑<sub><em>C</em> ∈ SSC(<em>G</em>)</sub> ∏<sub><em>A</em> ∈ <em>C</em></sub> <em>y</em><sub>|<em>A</em>|</sub>, inclusion–exclusion over the covered vertex set <em>S</em> = ⋃<sub><em>A</em> ∈ <em>C</em></sub> <em>A</em> yields <em>J<sub>G</sub></em>(<em>y</em>) = ∑<sub><em>S</em> ⊆ <em>V</em></sub> (−1)<sup><em>n</em>−|<em>S</em>|</sup> ∏<sub><em>k</em> ≥ 1</sub> (1 + <em>y<sub>k</sub></em>)<sup><em>i<sub>k</sub></em>(<em>G</em>[<em>S</em>])</sup>. Applying the ring automorphism <em>z<sub>k</sub></em> = 1 + <em>y<sub>k</sub></em> defines</p>
+    <div class="eq">
+      <em>J̃<sub>G</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …) = ∑<sub><em>S</em> ⊆ <em>V</em>(<em>G</em>)</sub> (−1)<sup><em>n</em>−|<em>S</em>|</sup> ∏<sub><em>k</em> ≥ 1</sub> <em>z<sub>k</sub></em><sup><em>i<sub>k</sub></em>(<em>G</em>[<em>S</em>])</sup> ∈ <strong>Z</strong>[<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …].
+    </div>
+    <p class="measure">Because <em>J̃<sub>G</sub></em> retains all KSF information and obeys <em>J̃</em><sub><em>A</em> ⊕ <em>B</em></sub> = <em>J̃<sub>A</sub></em> · <em>J̃<sub>B</sub></em> identically, it yields a strictly stronger reduction than <em>E<sub>G</sub></em>(<em>t</em>, <em>u</em>). Note also the specializations: setting <em>z</em><sub>3</sub> = <em>z</em><sub>4</sub> = ⋯ = 1 recovers (−1)<sup><em>n</em></sup><em>E<sub><span class="ov">G</span></sub></em>(−<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>), and setting <em>z</em><sub>2</sub> = <em>z</em><sub>3</sub> = ⋯ = 1 yields (<em>z</em><sub>1</sub> − 1)<sup><em>n</em></sup>.</p>
+  </section>
+
+  <section class="sec-s">
+    <h2>Five exact structural results govern factorization and divisibility</h2>
+
+    <h3>Theorem 1 (3-Line Reduction to Disconnected Irreducibility)</h3>
+    <p class="measure">If <em>J̃<sub>A</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …) is irreducible in <strong>Z</strong>[<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …] for every disconnected cograph <em>A</em>, then Samanta’s Conjecture 1.1 holds for all finite simple cographs.</p>
+    <div class="proof measure">
+      <p><em>Proof.</em> Induct on <em>n</em> = |<em>V</em>(<em>G</em>)|; the case <em>n</em> ≤ 1 is immediate. Assume <em><span class="ov">X</span><sub>G</sub></em> = <em><span class="ov">X</span><sub>H</sub></em>. If <em>G</em> is disconnected, Samanta’s component-recovery theorem (§7) determines the multiset of component KSFs {<em><span class="ov">X</span><sub>C<sub>i</sub></sub></em>}; by induction each component is uniquely determined up to isomorphism, so <em>G</em> ≅ <em>H</em>. Otherwise <em>G</em> is connected (<em>n</em> ≥ 2), and hence so is <em>H</em>. Write <em>G</em> = <em>A</em><sub>1</sub> ⊕ ⋯ ⊕ <em>A<sub>r</sub></em> and <em>H</em> = <em>B</em><sub>1</sub> ⊕ ⋯ ⊕ <em>B<sub>s</sub></em> where each factor is either <em>K</em><sub>1</sub> or disconnected. Since <em>J̃</em><sub><em>K</em><sub>1</sub></sub> = <em>z</em><sub>1</sub> − 1 is irreducible and every remaining factor is irreducible by hypothesis, unique factorization in <strong>Z</strong>[<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …] applied to ∏<sub><em>i</em></sub> <em>J̃<sub>A<sub>i</sub></sub></em> = <em>J̃<sub>G</sub></em> = <em>J̃<sub>H</sub></em> = ∏<sub><em>j</em></sub> <em>J̃<sub>B<sub>j</sub></sub></em> gives <em>r</em> = <em>s</em> and {<em>J̃<sub>A<sub>i</sub></sub></em>} = {<em>J̃<sub>B<sub>j</sub></sub></em>}. Thus {<em><span class="ov">X</span><sub>A<sub>i</sub></sub></em>} = {<em><span class="ov">X</span><sub>B<sub>j</sub></sub></em>}, and induction yields {<em>A<sub>i</sub></em>} = {<em>B<sub>j</sub></em>}, so <em>G</em> ≅ <em>H</em>.<span class="qed">□</span></p>
+    </div>
+
+    <h3>Lemma 2 (Factor-Transfer Impossibility for (<em>tu<sup>d</sup></em> + 1))</h3>
+    <p class="measure">Suppose a family of connected graphs satisfies <em>E<sub>H</sub></em>(<em>t</em>, <em>u</em>) = (∏<sub><em>d</em> ≥ 1</sub> (<em>tu<sup>d</sup></em> + 1)<sup><em>m<sub>d</sub></em>(<em>H</em>)</sup>) <em>Q<sub>H</sub></em>(<em>t</em>, <em>u</em>), where each core <em>Q<sub>H</sub></em> ∈ <strong>Z</strong>[<em>t</em>, <em>u</em>] is irreducible with <em>Q<sub>H</sub></em>(0, <em>u</em>) = 1 and deg<sub><em>t</em></sub>(<em>Q<sub>H</sub></em>) ≥ 2 (or <em>Q<sub>K</sub></em><sub>1</sub> = 1 + <em>t</em>). Then ∏<sub><em>i</em></sub> <em>E<sub>H<sub>i</sub></sub></em> = ∏<sub><em>j</em></sub> <em>E<sub>H′<sub>j</sub></sub></em> implies equality of the full multisets {<em>E<sub>H<sub>i</sub></sub></em>} = {<em>E<sub>H′<sub>j</sub></sub></em>}.</p>
+    <div class="proof measure">
+      <p><em>Proof.</em> Unique factorization in <strong>Z</strong>[<em>t</em>, <em>u</em>] matches the irreducible core multisets {<em>Q<sub>H<sub>i</sub></sub></em>} = {<em>Q<sub>H′<sub>j</sub></sub></em>} (no core equals <em>tu<sup>d</sup></em> + 1 for <em>d</em> ≥ 1). Reindexing so <em>Q<sub>H<sub>i</sub></sub></em> = <em>Q<sub>H′<sub>i</sub></sub></em>, compare the coefficient of <em>t</em><sup>1</sup>: |<em>V</em>(<em>H<sub>i</sub></em>)| = [<em>t</em><sup>1</sup>]<em>E<sub>H<sub>i</sub></sub></em> = [<em>t</em><sup>1</sup>]<em>Q<sub>H<sub>i</sub></sub></em> + ∑<sub><em>d</em> ≥ 1</sub> <em>m<sub>d</sub></em>(<em>H<sub>i</sub></em>) <em>u<sup>d</sup></em>. Since |<em>V</em>(<em>H<sub>i</sub></em>)| is independent of <em>u</em>, each multiplicity is uniquely forced as <em>m<sub>d</sub></em>(<em>H<sub>i</sub></em>) = −[<em>t</em><sup>1</sup><em>u<sup>d</sup></em>]<em>Q<sub>H<sub>i</sub></sub></em>(<em>t</em>, <em>u</em>) = <em>m<sub>d</sub></em>(<em>H′<sub>i</sub></em>), so <em>E<sub>H<sub>i</sub></sub></em> = <em>E<sub>H′<sub>i</sub></sub></em>.<span class="qed">□</span></p>
+    </div>
+
+    <h3>Lemma 3 (Univariate Specialization Irreducibility Criterion)</h3>
+    <p class="measure">If <em>Q</em>(<em>t</em>, <em>u</em>) ∈ <strong>Z</strong>[<em>t</em>, <em>u</em>] is primitive with <em>Q</em>(0, <em>u</em>) = 1 and leading coefficient in <em>t</em> equal to a monomial <em>u<sup>e</sup></em>, and if <em>Q</em>(<em>t</em>, <em>u</em><sub>0</sub>) is irreducible in <strong>Z</strong>[<em>t</em>] for some nonzero integer <em>u</em><sub>0</sub>, then <em>Q</em>(<em>t</em>, <em>u</em>) is irreducible in <strong>Z</strong>[<em>t</em>, <em>u</em>]. Analogously, for <em>J̃<sub>A</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …), since <em>J̃<sub>A</sub></em>(0, <em>z</em><sub>2</sub>, …) = (−1)<sup><em>n</em></sup> and lc<sub><em>z</em><sub>1</sub></sub>(<em>J̃<sub>A</sub></em>) = ∏<sub><em>k</em> ≥ 2</sub> <em>z<sub>k</sub></em><sup><em>i<sub>k</sub></em>(<em>A</em>)</sup>, irreducibility of <em>J̃<sub>A</sub></em>(<em>z</em><sub>1</sub>, <em>c</em><sub>2</sub>, <em>c</em><sub>3</sub>, …) in <strong>Z</strong>[<em>z</em><sub>1</sub>] for any nonzero integers <em>c<sub>k</sub></em> certifies irreducibility of <em>J̃<sub>A</sub></em> in <strong>Z</strong>[<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …].</p>
+    <div class="proof measure">
+      <p><em>Proof.</em> In any non-trivial factorization <em>Q</em> = <em>AB</em> over <strong>Z</strong>[<em>t</em>, <em>u</em>], neither factor is independent of <em>t</em> (since <em>Q</em>(0, <em>u</em>) = 1 forces <em>A</em>(0, <em>u</em>)<em>B</em>(0, <em>u</em>) = 1, so both evaluate to ±1 at <em>t</em> = 0). Moreover lc<sub><em>t</em></sub>(<em>A</em>)lc<sub><em>t</em></sub>(<em>B</em>) = <em>u<sup>e</sup></em>, so both leading coefficients are monomials in <em>u</em> and remain nonzero at <em>u</em><sub>0</sub> ≠ 0. Hence deg<sub><em>t</em></sub> <em>A</em>(<em>t</em>, <em>u</em><sub>0</sub>) = deg<sub><em>t</em></sub> <em>A</em> ≥ 1 and deg<sub><em>t</em></sub> <em>B</em>(<em>t</em>, <em>u</em><sub>0</sub>) = deg<sub><em>t</em></sub> <em>B</em> ≥ 1, so the factorization survives specialization to <strong>Z</strong>[<em>t</em>]. The identical argument applies to <em>J̃<sub>A</sub></em> in <em>z</em><sub>1</sub>.<span class="qed">□</span></p>
+    </div>
+
+    <h3>Theorem 4 (2<em>d</em>-Regular Odd-Order Divisibility)</h3>
+    <p class="measure">Let <em>H</em> be any 2<em>d</em>-regular simple graph on an odd number of vertices <em>n</em>. Then (<em>tu<sup>d</sup></em> + 1) divides <em>E<sub>H</sub></em>(<em>t</em>, <em>u</em>) in <strong>Z</strong>[<em>t</em>, <em>u</em>].</p>
+    <div class="proof measure">
+      <p><em>Proof.</em> For every subset <em>S</em> ⊆ <em>V</em>(<em>H</em>) and its complement <em><span class="ov">S</span></em> = <em>V</em>(<em>H</em>) \ <em>S</em>, counting edges between <em>S</em> and <em><span class="ov">S</span></em> gives 2<em>e</em>(<em>H</em>[<em>S</em>]) + <em>e</em>(<em>S</em>, <em><span class="ov">S</span></em>) = 2<em>d</em>|<em>S</em>| and 2<em>e</em>(<em>H</em>[<em><span class="ov">S</span></em>]) + <em>e</em>(<em>S</em>, <em><span class="ov">S</span></em>) = 2<em>d</em>|<em><span class="ov">S</span></em>|. Subtracting and dividing by 2 yields <em>e</em>(<em>H</em>[<em>S</em>]) − <em>d</em>|<em>S</em>| = <em>e</em>(<em>H</em>[<em><span class="ov">S</span></em>]) − <em>d</em>|<em><span class="ov">S</span></em>|. Because <em>n</em> = |<em>S</em>| + |<em><span class="ov">S</span></em>| is odd, (−1)<sup>|<em>S</em>|</sup> = −(−1)<sup>|<em><span class="ov">S</span></em>|</sup>, so pairing <em>S</em> ↔ <em><span class="ov">S</span></em> cancels every term in <em>E<sub>H</sub></em>(−<em>u</em><sup>−<em>d</em></sup>, <em>u</em>) = ∑<sub><em>S</em></sub> (−1)<sup>|<em>S</em>|</sup> <em>u</em><sup><em>e</em>(<em>H</em>[<em>S</em>]) − <em>d</em>|<em>S</em>|</sup> = 0. Since <em>tu<sup>d</sup></em> + 1 is primitive and linear in <em>t</em>, Gauss’s lemma yields (<em>tu<sup>d</sup></em> + 1) ∣ <em>E<sub>H</sub></em>(<em>t</em>, <em>u</em>) in <strong>Z</strong>[<em>t</em>, <em>u</em>].<span class="qed">□</span></p>
+    </div>
+
+    <h3>Proposition 5 (Cone-Divisibility &amp; Universal-Plus-Isolated Cancellation)</h3>
+    <div class="split-2">
+      <div>
+        <p><strong>Cone-Divisibility (<em>E<sub>G</sub></em>).</strong> For any graph <em>F</em>, (<em>tu</em> + 1) divides <em>E</em><sub><em>K</em><sub>1</sub> ⊕ (<em>K</em><sub>3</sub> ⊔ <em>K</em><sub>1</sub> ⊔ <em>F</em>)</sub>(<em>t</em>, <em>u</em>). Using <em>E</em><sub><em>K</em><sub>1</sub> ⊕ <em>G</em></sub>(<em>t</em>, <em>u</em>) = <em>E<sub>G</sub></em>(<em>t</em>, <em>u</em>) + <em>tE<sub>G</sub></em>(<em>tu</em>, <em>u</em>) at <em>t</em> = −<em>u</em><sup>−1</sup> gives <em>E</em><sub><em>K</em><sub>3</sub></sub>(−<em>u</em><sup>−1</sup>, <em>u</em>) <em>E</em><sub><em>K</em><sub>1</sub> ⊔ <em>F</em></sub>(−<em>u</em><sup>−1</sup>, <em>u</em>) − <em>u</em><sup>−1</sup> <em>E</em><sub><em>K</em><sub>1</sub></sub>(−1, <em>u</em>) <em>E</em><sub><em>K</em><sub>3</sub> ⊔ <em>F</em></sub>(−1, <em>u</em>) = 0, since <em>E</em><sub><em>K</em><sub>3</sub></sub>(−<em>u</em><sup>−1</sup>, <em>u</em>) = 0 (Theorem 4) and <em>E</em><sub><em>K</em><sub>1</sub></sub>(−1, <em>u</em>) = 0.</p>
+      </div>
+      <div>
+        <p><strong>Universal-Plus-Isolated Cancellation (<em>J̃<sub>G</sub></em>).</strong> If (<em>z</em><sub>1</sub><em>z</em><sub>2</sub> − 1) ∣ <em>J̃<sub>F</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …), then (<em>z</em><sub>1</sub><em>z</em><sub>2</sub> − 1) ∣ <em>J̃</em><sub>(<em>K</em><sub>1</sub> ⊕ <em>F</em>) ⊔ <em>K</em><sub>1</sub></sub>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …). Let <em>u</em> be the universal vertex joined to <em>F</em> and <em>w</em> the isolated vertex. Subsets with <em>w</em> ∉ <em>S</em> sum to (1 − <em>z</em><sub>1</sub>)<em>J̃<sub>F</sub></em> ≡ 0 (mod <em>z</em><sub>1</sub><em>z</em><sub>2</sub> − 1). For <em>w</em> ∈ <em>S</em>, adding <em>u</em> to <em>S<sub>F</sub></em> ∪ {<em>w</em>} increases |<em>S</em>| by 1, increases <em>i</em><sub>2</sub> by 1 (the pair {<em>u</em>, <em>w</em>}), leaves all <em>i<sub>k</sub></em> (<em>k</em> ≥ 3) unchanged, and flips the sign, giving a factor (1 − <em>z</em><sub>1</sub><em>z</em><sub>2</sub>).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Non-cographs break both irreducibility statements on small orders</h2>
+    <p class="pull-quote">Any proof of core irreducibility for <em>Q<sub>H</sub></em> or full irreducibility for <em>J̃<sub>A</sub></em> must use the <em>P</em><sub>4</sub>-free structure of cographs directly — connectivity or disconnectedness alone fails by <em>n</em> = 7.</p>
+    <div class="split-2 measure">
+      <div>
+        <h3>Counterexample to general <em>Q<sub>H</sub></em> irreducibility (<em>n</em> = 5)</h3>
+        <p>Let <em>H</em> be <em>C</em><sub>4</sub> plus a pendant edge, with edge set {(0,2), (0,3), (0,4), (1,2), (1,3)}. It is connected and contains an induced <em>P</em><sub>4</sub>, and <em>E<sub>H</sub></em>(<em>t</em>, <em>u</em>) factors over <strong>Z</strong>[<em>t</em>, <em>u</em>] with no linear (<em>tu<sup>d</sup></em> + 1) factor:</p>
+        <p class="mono" style="font-size:13px; color:var(--ink);">(<em>t</em><sup>2</sup><em>u</em><sup>2</sup> + <em>tu</em> + <em>t</em> + 1)(<em>t</em><sup>3</sup><em>u</em><sup>3</sup> + 2<em>t</em><sup>2</sup><em>u</em> + <em>t</em><sup>2</sup> − <em>tu</em> + 4<em>t</em> + 1)</p>
+      </div>
+      <div>
+        <h3>Counterexample to general <em>J̃<sub>A</sub></em> irreducibility (<em>n</em> = 7)</h3>
+        <p>Let <em>A</em> = (<em>K</em><sub>1</sub> ⊕ <em>C</em><sub>5</sub>) ⊔ <em>K</em><sub>1</sub>, which is disconnected and contains <em>C</em><sub>5</sub> (hence <em>P</em><sub>4</sub>). Since <em>α</em>(<em>C</em><sub>5</sub>) = 2 and <em><span class="ov">C</span></em><sub>5</sub> = <em>C</em><sub>5</sub> is 2-regular on 5 vertices, Theorem 4 gives (<em>z</em><sub>1</sub><em>z</em><sub>2</sub> − 1) ∣ <em>J̃</em><sub><em>C</em><sub>5</sub></sub>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>), and Proposition 5 yields (<em>z</em><sub>1</sub><em>z</em><sub>2</sub> − 1) ∣ <em>J̃<sub>A</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, <em>z</em><sub>3</sub>). By contrast, both (<em>K</em><sub>1</sub> ⊕ <em>C</em><sub>7</sub>) ⊔ <em>K</em><sub>1</sub> (<em>n</em> = 9, <em>α</em>(<em>C</em><sub>7</sub>) = 3) and the cograph <em>K</em><sub>1,3</sub> ⊔ <em>K</em><sub>1</sub> (<em>n</em> = 5) are verified irreducible.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Exhaustive checks find zero collisions through <em>n</em> = 20 and zero reducible cores through <em>n</em> = 13</h2>
+
+    <figure>
+      <div class="fig-title">Verification extends 11,353× past the prior <em>n</em> = 12 baseline on a log scale</div>
+      <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Log-scale bar chart of unlabeled cographs verified from n=12 to n=20">
+        <!-- Y gridlines: log10 from 4 (10^4) to 9 (10^9), chart area y=30..320 (290px, 58px per decade) -->
+        <line x1="88" y1="320" x2="648" y2="320" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="88" y1="262" x2="648" y2="262" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="88" y1="204" x2="648" y2="204" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="88" y1="146" x2="648" y2="146" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="88" y1="88"  x2="648" y2="88"  stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="88" y1="30"  x2="648" y2="30"  stroke="#CBD5E1" stroke-width="1"/>
+
+        <!-- Y tick labels -->
+        <text x="76" y="325" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">10⁴</text>
+        <text x="76" y="267" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">10⁵</text>
+        <text x="76" y="209" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">10⁶</text>
+        <text x="76" y="151" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">10⁷</text>
+        <text x="76" y="93"  text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">10⁸</text>
+        <text x="76" y="35"  text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">10⁹</text>
+
+        <!-- Bars: x starts at 104, step 60, width 40 -->
+        <!-- n=12: 43930, log10=4.6428 -> h=37.3, y=282.7 -->
+        <g class="bar-group"><title>n=12 (prior baseline): 43,930 unlabeled cographs — 0 collisions</title>
+          <rect x="104" y="282.7" width="40" height="37.3" fill="#64748B"/>
+          <text x="124" y="274" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#334155">43.9k</text>
+          <text x="124" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">12</text>
+        </g>
+        <!-- n=13: 137908, log10=5.1396 -> h=66.1, y=253.9 -->
+        <g class="bar-group"><title>n=13: 137,908 unlabeled cographs — 0 collisions</title>
+          <rect x="164" y="253.9" width="40" height="66.1" fill="#1D4ED8"/>
+          <text x="184" y="245" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">138k</text>
+          <text x="184" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">13</text>
+        </g>
+        <!-- n=14: 437502, log10=5.6410 -> h=95.2, y=224.8 -->
+        <g class="bar-group"><title>n=14: 437,502 unlabeled cographs — 0 collisions</title>
+          <rect x="224" y="224.8" width="40" height="95.2" fill="#1D4ED8"/>
+          <text x="244" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">438k</text>
+          <text x="244" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">14</text>
+        </g>
+        <!-- n=15: 1399068, log10=6.1458 -> h=124.5, y=195.5 -->
+        <g class="bar-group"><title>n=15: 1,399,068 unlabeled cographs — 0 collisions</title>
+          <rect x="284" y="195.5" width="40" height="124.5" fill="#1D4ED8"/>
+          <text x="304" y="187" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">1.4M</text>
+          <text x="304" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">15</text>
+        </g>
+        <!-- n=16: 4507352, log10=6.6539 -> h=153.9, y=166.1 -->
+        <g class="bar-group"><title>n=16: 4,507,352 unlabeled cographs — 0 collisions</title>
+          <rect x="344" y="166.1" width="40" height="153.9" fill="#1D4ED8"/>
+          <text x="364" y="157" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">4.5M</text>
+          <text x="364" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">16</text>
+        </g>
+        <!-- n=17: 14611576, log10=7.1647 -> h=183.6, y=136.4 -->
+        <g class="bar-group"><title>n=17: 14,611,576 unlabeled cographs — 0 collisions</title>
+          <rect x="404" y="136.4" width="40" height="183.6" fill="#1D4ED8"/>
+          <text x="424" y="127" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">14.6M</text>
+          <text x="424" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">17</text>
+        </g>
+        <!-- n=18: 47633486, log10=7.6779 -> h=213.3, y=106.7 -->
+        <g class="bar-group"><title>n=18: 47,633,486 unlabeled cographs — 0 collisions</title>
+          <rect x="464" y="106.7" width="40" height="213.3" fill="#1D4ED8"/>
+          <text x="484" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">47.6M</text>
+          <text x="484" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">18</text>
+        </g>
+        <!-- n=19: 156047204, log10=8.1933 -> h=243.2, y=76.8 -->
+        <g class="bar-group"><title>n=19: 156,047,204 unlabeled cographs — 0 collisions</title>
+          <rect x="524" y="76.8" width="40" height="243.2" fill="#1D4ED8"/>
+          <text x="544" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">156M</text>
+          <text x="544" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">19</text>
+        </g>
+        <!-- n=20: 513477502, log10=8.7105 -> h=273.2, y=46.8 -->
+        <g class="bar-group"><title>n=20: 513,477,502 unlabeled cographs — 0 collisions</title>
+          <rect x="584" y="46.8" width="40" height="273.2" fill="#1D4ED8"/>
+          <text x="604" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A8A">513M</text>
+          <text x="604" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#0F172A">20</text>
+        </g>
+
+        <!-- Axis title -->
+        <text x="364" y="374" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#475569">Order n (unlabeled cographs, OEIS A000084)</text>
+        <!-- Legend -->
+        <rect x="104" y="46" width="12" height="12" fill="#64748B"/>
+        <text x="122" y="57" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">Samanta (Nov 2026) baseline</text>
+        <rect x="104" y="68" width="12" height="12" fill="#1D4ED8"/>
+        <text x="122" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">Extended exact verification (this work)</text>
+      </svg>
+      <figcaption>Unlabeled cographs checked per vertex count <em>n</em> on a logarithmic vertical scale (OEIS A000084). Zero <em>E<sub>G</sub></em>(<em>t</em>, <em>u</em>) collisions occurred at every order shown, implying zero KSF collisions.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order <em>n</em></th>
+            <th class="num">Total (A000084)</th>
+            <th class="num">Connected checked</th>
+            <th class="num"><em>E<sub>G</sub></em> collisions</th>
+            <th>Method / runtime (single-threaded C++17 <code>-O3</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1–14</td><td class="num">639,586</td><td class="num">319,793</td><td class="num">0</td><td>Exact Kronecker big-int &amp; 128-bit double hash (0.34 s)</td></tr>
+          <tr><td>15</td><td class="num">1,399,068</td><td class="num">699,534</td><td class="num">0</td><td>128-bit double hash mod 2<sup>61</sup> − 1 (0.33 s)</td></tr>
+          <tr><td>16</td><td class="num">4,507,352</td><td class="num">2,253,676</td><td class="num">0</td><td>128-bit double hash mod 2<sup>61</sup> − 1 (1.24 s)</td></tr>
+          <tr><td>17</td><td class="num">14,611,576</td><td class="num">7,305,788</td><td class="num">0</td><td>128-bit double hash mod 2<sup>61</sup> − 1 (4.44 s)</td></tr>
+          <tr><td>18</td><td class="num">47,633,486</td><td class="num">23,816,743</td><td class="num">0</td><td>128-bit double hash mod 2<sup>61</sup> − 1 (16.40 s)</td></tr>
+          <tr><td>19</td><td class="num">156,047,204</td><td class="num">78,023,602</td><td class="num">0</td><td>128-bit double hash mod 2<sup>61</sup> − 1 (54.39 s)</td></tr>
+          <tr><td>20</td><td class="num">513,477,502</td><td class="num">256,738,751</td><td class="num">0</td><td>61-bit hash mod 2<sup>61</sup> − 1 (114.95 s; <em>E</em>[col] = 0.01429)</td></tr>
+          <tr class="total-row"><td>1–20</td><td class="num">738,316,629</td><td class="num">369,158,314</td><td class="num">0</td><td>Zero false negatives possible under hashing</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="measure"><strong>Hash soundness note:</strong> Polynomial evaluation mod <em>P</em> = 2<sup>61</sup> − 1 is a ring homomorphism, so two equal polynomials always produce identical hashes (zero false negatives). False positives (random birthday collisions) did not occur at any order <em>n</em> ≤ 20; at <em>n</em> = 20, the expected count of random 61-bit collisions is <span class="mono">N(N−1)/(2P) ≈ 0.01429</span>.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Invariant tested</th>
+            <th>Order range</th>
+            <th class="num">Graphs checked</th>
+            <th class="num">With (<em>tu<sup>d</sup></em>+1)</th>
+            <th class="num">Reducible</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>Q<sub>H</sub></em>(<em>t</em>, <em>u</em>) core irreducibility</td>
+            <td><em>n</em> = 2..13 (conn.)</td>
+            <td class="num">101,469</td>
+            <td class="num">1,332</td>
+            <td class="num">0</td>
+            <td><em>n</em> = 13: 855 divisible (max mult. 3), 0 nonnegative factorizations</td>
+          </tr>
+          <tr>
+            <td><em>J̃<sub>A</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …) irreducibility</td>
+            <td><em>n</em> = 2..10 (disc.)</td>
+            <td class="num">3,482</td>
+            <td class="num">—</td>
+            <td class="num">0</td>
+            <td>Certified via Lemma 3 univariate specialization in <strong>Z</strong>[<em>z</em><sub>1</sub>]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Reproducing every count, proof check, and counterexample</h2>
+    <p class="measure">The accompanying archive <code>samanta_repro_code.zip</code> contains all C++17 and Python scripts needed to reproduce every table entry and algebraic identity. Run the quick independent verifier first (under 5 seconds), then compile and run the C++17 checks with <code>-O3</code>.</p>
+    <p class="measure"><strong>Archived release (Zenodo DOI):</strong> <a href="https://doi.org/10.5281/zenodo.25776828" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25776828</a> — Jake Mordan (2026), <em>Computational and Algebraic Progress on Samanta’s Conjecture 1.1</em> (Version v1.0.0), Zenodo.</p>
+<pre>python3 verify_all_results.py                                                      # OEIS sums, brute-force n<=7, all lemmas (~1s)
+
+g++ -O3 -std=c++17 check_E_cographs.cpp -o check_E_cographs &amp;&amp; ./check_E_cographs  # n=1..16 (~1.8s)
+g++ -O3 -std=c++17 check_E_n17.cpp -o check_E_n17 &amp;&amp; ./check_E_n17                 # n=17 (~4.4s)
+g++ -O3 -std=c++17 check_E_n18.cpp -o check_E_n18 &amp;&amp; ./check_E_n18                 # n=18 (~16.4s)
+g++ -O3 -std=c++17 check_E_n19.cpp -o check_E_n19 &amp;&amp; ./check_E_n19                 # n=19 (~54.4s, ~1.3 GB RAM)
+g++ -O3 -std=c++17 check_E_n20.cpp -o check_E_n20 &amp;&amp; ./check_E_n20                 # n=20 (~115s, ~2.05 GB RAM)
+
+python3 check_core_irred_11_12.py                                                  # Q_H core irred. n=11..12 (~107s)
+python3 check_core_irred_13.py                                                     # Q_H core irred. n=13 (~342s)</pre>
+  </section>
+
+  <section class="sec-s">
+    <h2>Open problems and scaling limits</h2>
+    <ul class="clean measure">
+      <li><strong>Target lemma for all <em>n</em>:</strong> Prove that <em>J̃<sub>A</sub></em>(<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …) is irreducible in <strong>Z</strong>[<em>z</em><sub>1</sub>, <em>z</em><sub>2</sub>, …] for every disconnected cograph <em>A</em> (<em>n</em> ≥ 2). By Theorem 1, this single lemma immediately implies Samanta’s Conjecture 1.1 for all finite simple cographs.</li>
+      <li><strong>Stronger bivariate conjecture:</strong> Determine whether <em>E<sub>G</sub></em>(<em>t</em>, <em>u</em>) = <em>E<sub>H</sub></em>(<em>t</em>, <em>u</em>) implies <em>G</em> ≅ <em>H</em> for all cographs, or whether a collision appears at some <em>n</em> ≥ 21 while the full KSF still separates the pair.</li>
+      <li><strong>Hardware limit at <em>n</em> = 21:</strong> OEIS A000084 gives 1,696,305,728 unlabeled cographs (848,152,864 connected) at <em>n</em> = 21, requiring ~6.8 GB just for a single 64-bit hash array — exceeding usable free memory (~7.0 GiB) on a single-node 7.8 GiB VM without disk-backed external sorting.</li>
+    </ul>
+  </section>
+
+  <section class="sec-s">
+    <h2>References</h2>
+    <ol class="refs measure">
+      <li>L. Crew, O. Pechenik, and S. Spirkl, <em>The Kromatic symmetric function: A K-theoretic analogue of X<sub>G</sub></em>, <a href="https://arxiv.org/abs/2301.02177" target="_blank" rel="noopener noreferrer">arXiv:2301.02177</a> (2023); <em>Canadian Mathematical Bulletin</em> 69(4), 2026, 1172–1194.</li>
+      <li>L. Pierson, <em>A power sum expansion for the Kromatic symmetric function</em>, <a href="https://arxiv.org/html/2502.21285v2" target="_blank" rel="noopener noreferrer">arXiv:2502.21285v2</a> (Mar 2025).</li>
+      <li>E. Marberg, <em>Kromatic quasisymmetric functions</em>, <em>Electronic Journal of Combinatorics</em> (2025).</li>
+      <li>L. Pierson and S. Samanta, <em>On graphs with equal and different Kromatic symmetric functions</em>, <a href="https://arxiv.org/abs/2508.17682" target="_blank" rel="noopener noreferrer">arXiv:2508.17682</a> (Aug 2025); <em>Discrete Applied Mathematics</em> 387 (2026), 137–159.</li>
+      <li>S. Samanta, <em>Kromatic Symmetric Functions and Cographs</em>, <a href="https://yau-assets.yau-science-awards.org/upload/202611/05/841308dcaf224f23ac04271f77217bb5.pdf" target="_blank" rel="noopener noreferrer">T. Yau Science Award manuscript</a> (Nov 5, 2026).</li>
+      <li>OEIS Foundation Inc., Sequence <a href="https://oeis.org/A000084" target="_blank" rel="noopener noreferrer">A000084</a>: <em>Number of series-parallel networks with n unlabeled edges / unlabeled cographs on n nodes</em>.</li>
+      <li>Jake Mordan (2026). <em>Computational and Algebraic Progress on Samanta’s Conjecture 1.1</em> (Version v1.0.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25776828" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.25776828</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
