@@ -7,6 +7,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+:root { --pad-x: clamp(18px, 4vw, 32px); }
+body { padding: 36px var(--pad-x) 56px; }
+main { max-width: 960px; margin: 0 auto; }
+.measure { max-width: 72ch; }
+.split-2 { gap: 28px; max-width: none; }
+.sec-s { margin-top: 38px; padding-top: 20px; }
+
+sub, sup { font-size: 0.74em; line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.45em; }
+sub { bottom: -0.22em; }
+.ov { border-top: 1px solid currentColor; padding-top: 0.04em; display: inline; line-height: inherit; }
+
+.proof { margin: 10px 0 18px; padding-left: 16px; }
+.qed { float: none; margin-left: 0.5em; color: var(--mute); }
+.table-wrap { margin: 16px 0 20px; }
+figure { margin: 22px 0; }
+
+@media screen and (max-width: 780px) {
+  body { padding: 24px 16px 40px; }
+  .sec-s { margin-top: 28px; padding-top: 16px; }
+  .split-2 { gap: 20px; }
+}
 <style>
 /* Utilitarian · Technical Math Report · answer-first hero · section order: Hero -> Literature -> Reductions -> Proofs -> Barriers -> Verification -> Reproducibility -> Open Problems -> References · IBM Plex Sans + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #1D4ED8/#1E3A8A · 0px radius · emphasis numeral (738.3M) · signature SVG log-scale verification chart */
 :root {
@@ -417,7 +439,7 @@ ul.clean li { margin-bottom: 8px; }
   <section class="sec-s">
     <h2>Non-cographs break both irreducibility statements on small orders</h2>
     <p class="pull-quote">Any proof of core irreducibility for <em>Q<sub>H</sub></em> or full irreducibility for <em>J̃<sub>A</sub></em> must use the <em>P</em><sub>4</sub>-free structure of cographs directly — connectivity or disconnectedness alone fails by <em>n</em> = 7.</p>
-    <div class="split-2 measure">
+    <div class="split-2">
       <div>
         <h3>Counterexample to general <em>Q<sub>H</sub></em> irreducibility (<em>n</em> = 5)</h3>
         <p>Let <em>H</em> be <em>C</em><sub>4</sub> plus a pendant edge, with edge set {(0,2), (0,3), (0,4), (1,2), (1,3)}. It is connected and contains an induced <em>P</em><sub>4</sub>, and <em>E<sub>H</sub></em>(<em>t</em>, <em>u</em>) factors over <strong>Z</strong>[<em>t</em>, <em>u</em>] with no linear (<em>tu<sup>d</sup></em> + 1) factor:</p>
